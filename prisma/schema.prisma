@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Livro {
+  id          Int    @id          // o front envia o ID (não autoincrementa)
+  titulo      String
+  num_paginas Int
+  isbn        String
+  editora     String
+}
